@@ -1,6 +1,12 @@
-import Image from "next/image";
+"use client";
+import {  useEffect } from "react";
+
 
 export default function Home() {
+
+  useEffect(() => {
+    console.log('HomePage mounted');
+  }, []); // Empty dependency array to run only on mount
   return (
     
     <div className="flex min-h-screen flex-col items-center justify-between p-24">

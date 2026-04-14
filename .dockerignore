@@ -1,0 +1,42 @@
+# Node modules (never send to Docker)
+node_modules
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+pnpm-debug.log
+
+# Local env files (do not send secrets to Docker)
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Next.js build output
+.next
+out
+dist
+
+# Logs
+logs
+*.log
+*.log.*
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+.vscode
+.idea
+*.swp
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Docker
+Dockerfile*
+docker-compose*
