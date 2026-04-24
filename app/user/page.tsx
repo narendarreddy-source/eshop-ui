@@ -1,13 +1,7 @@
-"use client";
-import { useEffect } from "react";
-
 
 
 export default function UserPage() {
 
-  useEffect(() => {
-    console.log('UserPage mounted');
-  }, []); // Empty dependency array to run only on mount
 
   return (
     <div className="container mx-auto px-4 py-8">

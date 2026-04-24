@@ -9,7 +9,9 @@ import {
   MenuItem,
   MenuItems,
 } from "@headlessui/react";
-import { Bars3Icon, BellIcon, XMarkIcon } from "@heroicons/react/24/outline";
+import { Bars3Icon, ShoppingCartIcon, XMarkIcon } from "@heroicons/react/24/outline";
+import {  useSelector } from "react-redux";
+import { SelectCartTotalQuantity } from "../store/cart/cartSelectors"; 
 
 type NavItem = {
   name: string;
@@ -26,6 +28,9 @@ function classNames(...classes: string[]) {
 }
 
 export default function Navbar({ navigation }: NavbarProps) {
+
+  const totalQuantity = useSelector(SelectCartTotalQuantity);
+
   return (
     <Disclosure as="nav" className="relative bg-gray-800">
       <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
@@ -70,10 +75,22 @@ export default function Navbar({ navigation }: NavbarProps) {
           </div>
 
           {/* Right side icons */}
+
+           {/* Cart Icon */}
           <div className="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
-            <button className="relative rounded-full p-1 text-gray-400">
-              <BellIcon className="size-6" />
-            </button>
+            <a
+    href="/cart"
+    className="relative rounded-full p-1 text-gray-400 hover:text-white"
+  >
+    <ShoppingCartIcon className="size-6" />
+
+    {/* Badge */}
+     {totalQuantity > 0 && (
+        <span className="absolute -top-1 -right-1 bg-red-600 text-white text-xs px-2 py-0.5 rounded-full">
+          {totalQuantity}
+        </span>
+      )}
+  </a>
 
             {/* Profile dropdown */}
             <Menu as="div" className="relative ml-3">

@@ -1,6 +1,6 @@
 import {productapi} from '../utils/apiClients';
-import {GetProductsDto} from '../Models/GetProductsDto';
 import {ApiResponse} from '../Models/ApiResponse';
+import { GetProductsDto } from '../Models/GetProductsDto';
 
 export const getProducts = async (): Promise<ApiResponse<GetProductsDto[]>> => {
   const response = await productapi.get<ApiResponse<GetProductsDto[]>>('/GetProducts');

@@ -1,2 +1,3 @@
  export const Catalogurl = process.env.NEXT_PUBLIC_CATALOG_URL as string;
- console.log("Catalog URL from constants:", Catalogurl);
+ export const Carturl = process.env.NEXT_PUBLIC_CART_URL as string;
+ 
