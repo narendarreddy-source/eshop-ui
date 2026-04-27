@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import * as ProductService from "@/app/services/ProductService";
 import Image from "next/image";
 import { useDispatch } from "react-redux";
-import { updateCartlocal } from "../../store/cart/cartSlice";
-import { CartItemDto } from "../../Models/CartItemDto";
-import { GetProductsDto } from "../../Models/GetProductsDto";
-import { syncUpdateCart } from "../../store/cart/CartThunks";
+import { updateCartlocal } from "../store/cart/cartSlice";
+import { CartItemDto } from "../Models/CartItemDto";
+import { GetProductsDto } from "../Models/GetProductsDto";
+import { syncUpdateCart } from "../store/cart/CartThunks";
 import { toast } from "react-hot-toast";
 import { AppDispatch } from "@/app/store/store";
 
@@ -17,17 +17,17 @@ export default function ProductsPage() {
   const dispatch = useDispatch<AppDispatch>();
 
 
-  useEffect(() => {
-    ProductService.getProducts().then(response => {
-      if (response.IsSuccess) {
-        setProducts(response.Data);
-      } else {
-        console.error('Failed to fetch products:', response.Message);
-      }
-    });
-    console.log(products);
-    console.log('ProductsPage mounted, fetching products...');
-  }, []);
+ useEffect(() => {
+  console.log("Fetching products...");
+  ProductService.getProducts().then(response => {
+    if (response.IsSuccess) {
+      setProducts(response.Data);
+    } else {
+      console.error('Failed to fetch products:', response.Message);
+    }
+  });
+}, []);
+
 
   const handleAddToCart = (product: GetProductsDto) => {
     // Dispatch an action to add the product to the cart
@@ -44,7 +44,7 @@ export default function ProductsPage() {
     // showToast("Item added!", { type: "success", timeout: 2000 })
     // Example: dispatch(addToCart({ productId: product.productId, quantity: 1 }));
 
-return (
+return (<>
   <div className="container mx-auto px-4 py-8">
     <h1 className="text-3xl font-bold mb-6">Products</h1>
 
@@ -90,5 +90,5 @@ return (
       ))}
     </div>
   </div>
-);
+  </>);
 }

@@ -3,21 +3,17 @@ import { useEffect } from "react";
 import { useDispatch,useSelector } from "react-redux";
 import {AppDispatch,RootState  } from "../store";
 import { loadCart } from "./CartThunks";
+import { selectCartInitialized } from "./cartSelectors";
 
-export default function UserPage() {
- const dispatch = useDispatch<AppDispatch>();
- // Access the state variables
-  const loading = useSelector((state: RootState) => state.cart.loading);
-  const initialized = useSelector((state: RootState) => state.cart.initialized);
-
+export default function CartInitializer() {
+  const dispatch = useDispatch<AppDispatch>();
+  const initialized = useSelector(selectCartInitialized);
   useEffect(() => {
-    if(!loading && !initialized){
-       dispatch(loadCart());
-    console.log("Cart loaded at:", new Date().toLocaleString());
+    if (!initialized) {
+      dispatch(loadCart());
+      console.log("Cart loaded once:", new Date().toLocaleString());
     }
-  }, [dispatch,loading,initialized]);
+  }, [initialized, dispatch]);
 
-  return (
-    <></>
-  );
+  return null;
 }
