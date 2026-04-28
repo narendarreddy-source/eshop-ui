@@ -1,8 +1,11 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { cartSlice } from './cart/cartSlice';
+import { productSlice } from './products/ProductSlice';
+
 export const store = configureStore({
   reducer: {
     cart: cartSlice.reducer,
+    products: productSlice.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({

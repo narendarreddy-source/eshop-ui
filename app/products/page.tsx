@@ -3,31 +3,25 @@
 import { useEffect, useState } from "react";
 import * as ProductService from "@/app/services/ProductService";
 import Image from "next/image";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { updateCartlocal } from "../store/cart/cartSlice";
 import { CartItemDto } from "../Models/CartItemDto";
 import { GetProductsDto } from "../Models/GetProductsDto";
 import { syncUpdateCart } from "../store/cart/CartThunks";
 import { toast } from "react-hot-toast";
 import { AppDispatch } from "@/app/store/store";
+import { fetchProducts } from "../store/products/ProductThunks";
+import { selectProductLoading } from "../store/products/ProductSelectors";
+import { selectAllProducts } from "../store/products/ProductSelectors";
 
 export default function ProductsPage() {
-
-  const [products, setProducts] = useState<GetProductsDto[]>([]);
   const dispatch = useDispatch<AppDispatch>();
+const products = useSelector(selectAllProducts);
+const loading = useSelector(selectProductLoading);
 
-
- useEffect(() => {
-  console.log("Fetching products...");
-  ProductService.getProducts().then(response => {
-    if (response.IsSuccess) {
-      setProducts(response.Data);
-    } else {
-      console.error('Failed to fetch products:', response.Message);
-    }
-  });
-}, []);
-
+useEffect(() => {
+  dispatch(fetchProducts());
+}, [dispatch]);
 
   const handleAddToCart = (product: GetProductsDto) => {
     // Dispatch an action to add the product to the cart
